@@ -13,7 +13,7 @@ npx skills add conzchung/conz-fde -g --skill '*'
 Target one or more agents explicitly when setting up a machine. Pin a release to use the same version across machines.
 
 ```bash
-npx skills add conzchung/conz-fde@v0.3.0 -g -a codex claude-code cursor --skill '*'
+npx skills add conzchung/conz-fde@v0.4.0 -g -a codex claude-code cursor --skill '*'
 npx skills add conzchung/conz-fde -g -a cursor --skill conz-review
 ```
 
@@ -37,7 +37,7 @@ Ask the agent to use `conz-fde` for a task spanning multiple stages, or name a s
 | Skill | Use it to |
 | --- | --- |
 | [`conz-fde`](skills/conz-fde/SKILL.md) | Take a change from intent through verified behavior. |
-| [`conz-discovery`](skills/conz-discovery/SKILL.md) | Clarify requirements, compare designs, or audit a spec. |
+| [`conz-discovery`](skills/conz-discovery/SKILL.md) | Clarify requirements, compare designs and interactive mockups, or audit a spec. |
 | [`conz-plan`](skills/conz-plan/SKILL.md) | Turn an agreed design into ordered, checkable work. |
 | [`conz-execute`](skills/conz-execute/SKILL.md) | Execute or resume an approved plan and check each result. |
 | [`conz-worktree`](skills/conz-worktree/SKILL.md) | Isolate changes in a separate Git worktree. |
@@ -51,6 +51,8 @@ Ask the agent to use `conz-fde` for a task spanning multiple stages, or name a s
 | [`conz-handoff`](skills/conz-handoff/SKILL.md) | Pass work to another session and check for drift on resume. |
 
 Try “Use conz-fde to add invitation revocation while keeping expired invitations invalid. Verify the behavior.” For a read-only review, ask “Use conz-review to review my working-tree diff for regressions.”
+
+For a visual decision, ask `conz-discovery` to show an interactive mockup. The optional [visual companion](skills/conz-discovery/references/visual-companion.md) uses local Node.js and a browser. It can also share a static preview for feedback in chat.
 
 ## Repository layout
 

@@ -1,6 +1,6 @@
 ---
 name: conz-discovery
-description: Clarify software requirements, compare technical designs, or audit a requirements document before planning implementation.
+description: Clarify software requirements, compare technical designs or visual mockups, or audit a requirements document before planning implementation.
 ---
 
 # Conz Discovery
@@ -19,6 +19,10 @@ Establish what should be built, who needs it, and how they will know it works.
 Compare viable approaches when they lead to meaningful trade-offs. Explain your recommendation in terms of the existing system and the user's success criteria. A contained change can use a short design in chat. For a coordinated change, capture interfaces, data and state transitions, failure behavior, and unresolved decisions in the agreed design artifact. If feasibility is uncertain, propose a small experiment with a question and a stopping condition.
 
 For a discovery-only request, deliver the design or audit. For discovery as part of an implementation request, carry the agreed decisions forward and resolve issues that materially change the requested outcome before building on them.
+
+## Show a visual decision
+
+Offer the [visual companion](references/visual-companion.md) when a decision is easier to make by seeing a layout, interaction flow, diagram, or side-by-side comparison. Open the reference when the user asks to see options or agrees to the companion. Use static visual feedback in chat when the user's browser cannot reach the local session.
 
 ## Audit a requirements document
 
