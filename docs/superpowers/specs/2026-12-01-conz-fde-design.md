@@ -36,7 +36,7 @@ Each directory under `skills/` contains a `SKILL.md` with its own name, descript
 - `skills/<skill-name>/SKILL.md` holds each skill. Add a supporting reference only when it provides needed detail for a particular workflow. Keep the core set instruction-only and free of project-specific paths, credentials, hooks, or service connections.
 - Use original wording that adapts the source ideas to the Conz FDE workflow. Preserve required attribution or notices for any reused material.
 - The distribution command is `npx skills add OWNER/conz-fde -g -a codex --skill '*'`, with `OWNER` replaced by the GitHub owner. For a private repository, each machine needs access to the remote. The first release should document installing a tagged version for machines that need matching versions.
-- The source ideas are requirements discovery and design from Brainstorming, decomposition and verification from Writing Plans, focused changes from Karpathy Guidelines, end-to-end evidence from Verification, and requirements audits, fresh review, independently derived acceptance cases, release audits, and handoff from the SDLC set.
+- The source ideas include requirements discovery, testable plans, evidence-led debugging, and verification before completion from Superpowers, focused changes from Karpathy Guidelines, end-to-end evidence from Verification, and requirements audits, fresh review, independently derived acceptance cases, release audits, and handoff from the SDLC set.
 
 ## Acceptance checks
 
@@ -50,4 +50,5 @@ Each directory under `skills/` contains a `SKILL.md` with its own name, descript
 
 - [Codex skill format and discovery](https://learn.chatgpt.com/docs/build-skills)
 - [Skills CLI installation reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
+- [Superpowers](https://github.com/obra/superpowers)
 - [Claude SDLC Skills](https://github.com/TsCarpe/claude-sdlc-skills)
