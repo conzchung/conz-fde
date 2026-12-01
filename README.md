@@ -56,7 +56,6 @@ Try “Use conz-fde to add invitation revocation while keeping expired invitatio
 
 - `skills/<name>/SKILL.md` is the shared source for each skill.
 - `.claude-plugin/` registers the same skill set as a Claude Code plugin and marketplace.
-- `docs/` contains the design and implementation notes.
 
 ## Credits
 
