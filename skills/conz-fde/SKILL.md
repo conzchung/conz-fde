@@ -14,6 +14,12 @@ Guide software changes from the requested outcome through evidence of the result
 - **Consequential.** Add scrutiny to the applicable path. Identify the behavior or transition at risk during discovery. Use [Conz Verify](../conz-verify/SKILL.md) to derive and record acceptance cases in a fresh, requirements-only context before that context sees the design or implementation. Use [Conz Review](../conz-review/SKILL.md) for a consequential decision or diff. If independent context is unavailable, exercise the important cases in the current session, label the result a self-check, and state its limits.
 - **Release or transfer.** Use [Conz Release](../conz-release/SKILL.md) when preparing or verifying a release and [Conz Handoff](../conz-handoff/SKILL.md) when a task needs to move between contexts.
 
+## Use a specialist when the task calls for it
+
+- Use [Conz Debug](../conz-debug/SKILL.md) when an unexpected failure needs diagnosis. Use [Conz Worktree](../conz-worktree/SKILL.md) when isolation is requested or needed to protect another checkout.
+- Use [Conz Execute](../conz-execute/SKILL.md) when the user asks to carry out an approved plan. Use [Conz Review Feedback](../conz-review-feedback/SKILL.md) when review findings already exist and need evaluation or fixes.
+- Use [Conz Finish](../conz-finish/SKILL.md) for a requested branch, merge, or pull-request closeout. Follow the requested target and action.
+
 ## Load details as needed
 
 The links point to siblings in the installed set. When a link is unavailable, use the matching skill location surfaced by the agent if present. If the skill is absent, use the guidance above and proceed with the evidence and tools available. If a missing capability limits verification or review, say what was possible.
