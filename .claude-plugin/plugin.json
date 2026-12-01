@@ -1,0 +1,10 @@
+{
+  "name": "conz-fde",
+  "version": "0.3.0",
+  "description": "Constantine's development skills for discovery, planning, implementation, debugging, review, verification, release, and handoff.",
+  "author": {
+    "name": "Constantine"
+  },
+  "homepage": "https://github.com/conzchung/conz-fde",
+  "repository": "https://github.com/conzchung/conz-fde"
+}

@@ -1,45 +1,62 @@
 # Conz FDE
 
-Conz FDE is Constantine’s forward-deployed engineering skill set for Codex. It brings requirements discovery, planning, implementation, review, verification, release, and handoff into one install. Each skill can also be used on its own.
+Conz FDE is Constantine’s forward-deployed engineering skill set for coding agents. Its 13 skills cover the development workflow from requirements through release and handoff. Each skill is also available on its own.
 
-## Install
+## Install with the Skills CLI
 
-With Git and Node.js 22.20 or later available, install all 13 for your Codex user account. [Skills CLI requirements and installation options](https://github.com/vercel-labs/skills#install-a-skill)
-
-```bash
-npx skills add conzchung/conz-fde -g -a codex --skill '*'
-```
-
-Install one skill or pin the complete set to a release to match versions across machines.
+With Git and Node.js 22.20 or later, run the installer and choose your agents. The same skills support Codex, Claude Code, Cursor, and other agents that read the Agent Skills format. [Supported agent targets](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) · [Agent Skills specification](https://agentskills.io/specification)
 
 ```bash
-npx skills add conzchung/conz-fde -g -a codex --skill conz-review
-npx skills add conzchung/conz-fde@v0.2.0 -g -a codex --skill '*'
+npx skills add conzchung/conz-fde -g --skill '*'
 ```
 
-From a local checkout, use `npx skills add . -g -a codex --skill '*'` at the repository root.
+Target one or more agents explicitly when setting up a machine. Pin a release to use the same version across machines.
+
+```bash
+npx skills add conzchung/conz-fde@v0.3.0 -g -a codex claude-code cursor --skill '*'
+npx skills add conzchung/conz-fde -g -a cursor --skill conz-review
+```
+
+From a local checkout, use `npx skills add . -g --skill '*'` at the repository root. Omit `-g` for a project install.
+
+## Install in Claude Code as a plugin
+
+Claude Code users can install all 13 skills through its native plugin system. Choose one installation method for Claude Code. Run these commands in a Claude Code session. [Claude Code marketplace instructions](https://code.claude.com/docs/en/plugins/create-marketplace)
+
+```text
+/plugin marketplace add conzchung/conz-fde
+/plugin install conz-fde@conz-fde
+```
+
+Use `/conz-fde:conz-fde` for the main skill and `/conz-fde:conz-review` for the review skill. If the commands are missing after installation, run `/reload-plugins` or start a new session.
 
 ## Use
 
-In Codex CLI, type `/skills` to see the available skills. Use `$conz-fde` for a task that spans multiple stages, or invoke a specialist directly. Codex can also select skills from their descriptions. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills)
+Ask the agent to use `conz-fde` for a task spanning multiple stages, or name a specialist directly. In Codex, use `$conz-fde` or open `/skills`. In Claude Code, use the slash menu. In Cursor, name the skill in your prompt. Agents can also select a skill from its description. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills) · [Claude Code skills](https://code.claude.com/docs/en/skills)
 
 | Skill | Use it to |
 | --- | --- |
-| [`$conz-fde`](skills/conz-fde/SKILL.md) | Take a change from intent through verified behavior. |
-| [`$conz-discovery`](skills/conz-discovery/SKILL.md) | Clarify requirements, compare designs, or audit a spec. |
-| [`$conz-plan`](skills/conz-plan/SKILL.md) | Turn an agreed design into ordered, checkable work. |
-| [`$conz-execute`](skills/conz-execute/SKILL.md) | Execute or resume an approved plan and check each result. |
-| [`$conz-worktree`](skills/conz-worktree/SKILL.md) | Isolate changes in a separate Git worktree. |
-| [`$conz-implement`](skills/conz-implement/SKILL.md) | Implement a focused change and check the affected behavior. |
-| [`$conz-debug`](skills/conz-debug/SKILL.md) | Reproduce an unexplained failure and isolate its cause. |
-| [`$conz-review`](skills/conz-review/SKILL.md) | Challenge a technical decision or review a diff for defects. |
-| [`$conz-review-feedback`](skills/conz-review-feedback/SKILL.md) | Evaluate and address existing review feedback. |
-| [`$conz-verify`](skills/conz-verify/SKILL.md) | Derive acceptance cases or verify a complete user flow. |
-| [`$conz-finish`](skills/conz-finish/SKILL.md) | Wrap up a branch, merge locally, or prepare its pull request. |
-| [`$conz-release`](skills/conz-release/SKILL.md) | Prepare a release, plan rollback, or verify a deployment. |
-| [`$conz-handoff`](skills/conz-handoff/SKILL.md) | Pass work to another session and check for drift on resume. |
+| [`conz-fde`](skills/conz-fde/SKILL.md) | Take a change from intent through verified behavior. |
+| [`conz-discovery`](skills/conz-discovery/SKILL.md) | Clarify requirements, compare designs, or audit a spec. |
+| [`conz-plan`](skills/conz-plan/SKILL.md) | Turn an agreed design into ordered, checkable work. |
+| [`conz-execute`](skills/conz-execute/SKILL.md) | Execute or resume an approved plan and check each result. |
+| [`conz-worktree`](skills/conz-worktree/SKILL.md) | Isolate changes in a separate Git worktree. |
+| [`conz-implement`](skills/conz-implement/SKILL.md) | Implement a focused change and check the affected behavior. |
+| [`conz-debug`](skills/conz-debug/SKILL.md) | Reproduce an unexplained failure and isolate its cause. |
+| [`conz-review`](skills/conz-review/SKILL.md) | Challenge a technical decision or review a diff for defects. |
+| [`conz-review-feedback`](skills/conz-review-feedback/SKILL.md) | Evaluate and address existing review feedback. |
+| [`conz-verify`](skills/conz-verify/SKILL.md) | Derive acceptance cases or verify a complete user flow. |
+| [`conz-finish`](skills/conz-finish/SKILL.md) | Wrap up a branch, merge locally, or prepare its pull request. |
+| [`conz-release`](skills/conz-release/SKILL.md) | Prepare a release, plan rollback, or verify a deployment. |
+| [`conz-handoff`](skills/conz-handoff/SKILL.md) | Pass work to another session and check for drift on resume. |
 
-For example, ask `$conz-fde Add invitation revocation while keeping expired invitations invalid. Verify the behavior.` For a read-only review, ask `$conz-review Review my working-tree diff for regressions.`
+Try “Use conz-fde to add invitation revocation while keeping expired invitations invalid. Verify the behavior.” For a read-only review, ask “Use conz-review to review my working-tree diff for regressions.”
+
+## Repository layout
+
+- `skills/<name>/SKILL.md` is the shared source for each skill.
+- `.claude-plugin/` registers the same skill set as a Claude Code plugin and marketplace.
+- `docs/` contains the design and implementation notes.
 
 ## Credits
 

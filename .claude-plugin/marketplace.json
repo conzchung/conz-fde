@@ -1,0 +1,14 @@
+{
+  "name": "conz-fde",
+  "description": "Constantine's development skill set for coding agents.",
+  "owner": {
+    "name": "Constantine"
+  },
+  "plugins": [
+    {
+      "name": "conz-fde",
+      "source": "./",
+      "description": "Install the complete Conz FDE skill set."
+    }
+  ]
+}
