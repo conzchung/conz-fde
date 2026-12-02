@@ -1,6 +1,6 @@
 ---
 name: conz-discovery
-description: Clarify software requirements, compare technical designs or visual mockups, or audit a requirements document before planning implementation.
+description: Clarify software requirements, compare designs or visual mockups, and write a design spec for coordinated work. Also use to audit an existing requirements document.
 ---
 
 # Conz Discovery
@@ -16,9 +16,14 @@ Establish what should be built, who needs it, and how they will know it works.
 
 ## Choose an approach
 
-Compare viable approaches when they lead to meaningful trade-offs. Explain your recommendation in terms of the existing system and the user's success criteria. A contained change can use a short design in chat. For a coordinated change, capture interfaces, data and state transitions, failure behavior, and unresolved decisions in the agreed design artifact. If feasibility is uncertain, propose a small experiment with a question and a stopping condition.
+Compare viable approaches when they lead to meaningful trade-offs. Explain your recommendation in terms of the existing system and the user's success criteria. A contained change can use a short design in chat. If feasibility is uncertain, propose a small experiment with a question and a stopping condition.
 
-For a discovery-only request, deliver the design or audit. For discovery as part of an implementation request, carry the agreed decisions forward and resolve issues that materially change the requested outcome before building on them.
+## Save the design spec
+
+1. Follow the user's requested output format. By default, save a Markdown spec for a new project or subsystem, coordinated changes across components or owners, or a design another session or engineer will need. Use the requested destination, then the project documentation convention if one exists. Otherwise save it at `docs/conz-fde/specs/YYYY-MM-DD-<topic>-design.md` relative to the project root. Reuse an existing spec for the same work when it already records the design.
+2. Adapt the [design spec template](assets/spec-template.md). Start with a short summary of what the design covers and when to consult it. Describe the starting behavior and affected callers, scope, chosen approach, and any interfaces, state transitions, or failure behavior that matter for implementation. Link applicable decision records when they exist. Write acceptance criteria as observable outcomes with stable IDs so the plan can refer to them. For a large spec, keep the overall scope and a short summary of each linked sub-design in the main document.
+3. Read the saved spec before handing it off. Check for contradictory behavior, undefined defaults, missing acceptance criteria, and decisions that would change what gets built. Mark unresolved choices and what they block. Update the spec when those decisions are resolved.
+4. Link the saved spec when delivering it. For discovery-only work, deliver the design or audit. In a multi-stage change, give the spec to [Conz Plan](../conz-plan/SKILL.md) once the design is settled.
 
 ## Show a visual decision
 

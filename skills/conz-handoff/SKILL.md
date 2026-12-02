@@ -9,6 +9,7 @@ Write enough for another session, machine, or agent to continue with the evidenc
 
 ## Write a handoff
 
+- Start a saved Markdown handoff with a one- or two-sentence summary after its title. Name the work it covers and the point at which the next session can resume.
 - Record the goal and scope, accepted decisions, important constraints, and the next action that advances the task. Cite files and artifacts the next session can open. Include open questions and running work that can affect the next step.
 - Record the repository or project identifier, checkout location for the current machine, branch, commit, and relevant working-tree state. In Git, use `git rev-parse HEAD` when a commit exists and `git status --short --untracked-files=all` for staged, unstaged, and untracked paths.
 - For an uncommitted regular file that prior verification or the next step depends on, record its repository-relative path and a content fingerprint, for example `git hash-object --no-filters -- path/to/file`. Record deleted files as absent. If the handoff depends on staged content, also capture its index entry using `git ls-files --stage -- path/to/file`. Keep credentials, sensitive content, and large diffs out of the handoff.

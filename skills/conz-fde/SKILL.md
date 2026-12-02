@@ -9,8 +9,10 @@ Guide software changes from the requested outcome through evidence of the result
 
 ## Choose the path
 
+Treat a new project or subsystem, a change that needs coordination across components or owners, and work intended for handoff as coordinated.
+
 - **Clear and contained.** Inspect the relevant code and working state, use the existing conventions, make the smallest complete change, and run the check that demonstrates it. For a bug, observe the expected failure first when practical. A short report with the verification result is enough.
-- **Ambiguous or coordinated.** Establish the intended behavior, constraints, and acceptance criteria using [Conz Discovery](../conz-discovery/SKILL.md). Use [Conz Plan](../conz-plan/SKILL.md) when dependencies or multiple changes need sequencing. Implement through ordinary entry points using [Conz Implement](../conz-implement/SKILL.md), then gather current evidence with [Conz Verify](../conz-verify/SKILL.md).
+- **Ambiguous or coordinated.** Use [Conz Discovery](../conz-discovery/SKILL.md) to establish the intended behavior, constraints, and acceptance criteria. For coordinated work, save the design spec and implementation plan before editing product code, following any requested output format. Use [Conz Plan](../conz-plan/SKILL.md) to sequence the work and link the spec. When implementation is authorized, pass the plan to [Conz Execute](../conz-execute/SKILL.md) or use [Conz Implement](../conz-implement/SKILL.md) for a contained change. Gather end-to-end evidence with [Conz Verify](../conz-verify/SKILL.md) and record any additional checks and results in the saved plan or established tracker.
 - **Consequential.** Add scrutiny to the applicable path. Identify the behavior or transition at risk during discovery. Use [Conz Verify](../conz-verify/SKILL.md) to derive and record acceptance cases in a fresh, requirements-only context before that context sees the design or implementation. Use [Conz Review](../conz-review/SKILL.md) for a consequential decision or diff. If independent context is unavailable, exercise the important cases in the current session, label the result a self-check, and state its limits.
 - **Release or transfer.** Use [Conz Release](../conz-release/SKILL.md) when preparing or verifying a release and [Conz Handoff](../conz-handoff/SKILL.md) when a task needs to move between contexts.
 
@@ -19,6 +21,11 @@ Guide software changes from the requested outcome through evidence of the result
 - Use [Conz Debug](../conz-debug/SKILL.md) when an unexpected failure needs diagnosis. Use [Conz Worktree](../conz-worktree/SKILL.md) when isolation is requested or needed to protect another checkout.
 - Use [Conz Execute](../conz-execute/SKILL.md) when the user asks to carry out an approved plan. Use [Conz Review Feedback](../conz-review-feedback/SKILL.md) when review findings already exist and need evaluation or fixes.
 - Use [Conz Finish](../conz-finish/SKILL.md) for a requested branch, merge, or pull-request closeout. Follow the requested target and action.
+- Use [Conz Project Records](../conz-project-records/SKILL.md) when asked to set up, find, or maintain long-term project records. For related work in a project with established records, consult the relevant decision before acting and update the records when a consequential decision changes or a verified project milestone is reached.
+
+## Write Markdown for selective reading
+
+Open each new project document with a one- or two-sentence summary of what it covers and when to read it. An index entry gives enough context to select its file. Aim for under 1,000 tokens per index and around 2,000 per working document. At around 3,000 tokens, look for an independent section that can stand in a linked file.
 
 ## Load details as needed
 

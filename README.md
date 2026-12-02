@@ -1,6 +1,6 @@
 # Conz FDE
 
-Conz FDE is Constantine’s forward-deployed engineering skill set for coding agents. Its 13 skills cover the development workflow from requirements through release and handoff. Each skill is also available on its own.
+Conz FDE is Constantine’s forward-deployed engineering skill set for coding agents. Its 14 skills cover the development workflow from requirements through release, handoff, and project records. Each skill is also available on its own.
 
 ## Install with the Skills CLI
 
@@ -21,7 +21,7 @@ From a local checkout, use `npx skills add . -g --skill '*'` at the repository r
 
 ## Install in Claude Code as a plugin
 
-Claude Code users can install all 13 skills through its native plugin system. Choose one installation method for Claude Code. Run these commands in a Claude Code session. [Claude Code marketplace instructions](https://code.claude.com/docs/en/plugins/create-marketplace)
+Claude Code users can install all 14 skills through its native plugin system. Choose one installation method for Claude Code. Run these commands in a Claude Code session. [Claude Code marketplace instructions](https://code.claude.com/docs/en/plugins/create-marketplace)
 
 ```text
 /plugin marketplace add conzchung/conz-fde
@@ -49,8 +49,13 @@ Ask the agent to use `conz-fde` for a task spanning multiple stages, or name a s
 | [`conz-finish`](skills/conz-finish/SKILL.md) | Wrap up a branch, merge locally, or prepare its pull request. |
 | [`conz-release`](skills/conz-release/SKILL.md) | Prepare a release, plan rollback, or verify a deployment. |
 | [`conz-handoff`](skills/conz-handoff/SKILL.md) | Pass work to another session and check for drift on resume. |
+| [`conz-project-records`](skills/conz-project-records/SKILL.md) | Find and maintain dated project memory and decision records with indexes. |
 
 Try “Use conz-fde to add invitation revocation while keeping expired invitations invalid. Verify the behavior.” For a read-only review, ask “Use conz-review to review my working-tree diff for regressions.”
+
+For coordinated work, Conz FDE saves a Markdown spec and a linked implementation plan before product code changes. The defaults are `docs/conz-fde/specs/YYYY-MM-DD-<topic>-design.md` and `docs/conz-fde/plans/YYYY-MM-DD-<topic>-implementation.md` in the project. A destination you specify or the project's documentation convention takes precedence. Conz Execute records verification results against plan tasks so another session can resume from the same file. Contained changes can use a short design or plan in chat.
+
+Use `conz-project-records` to start or maintain versioned project memory and decision records. The default entry index is `docs/conz-fde/README.md` in the project. It links to dated milestones and decisions by area and status. Short summaries in each document and the indexes let agents choose which files to open.
 
 For a visual decision, ask `conz-discovery` to show an interactive mockup. The optional [visual companion](skills/conz-discovery/references/visual-companion.md) uses local Node.js and a browser. It can also share a static preview for feedback in chat.
 
