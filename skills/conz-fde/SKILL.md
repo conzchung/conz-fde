@@ -18,6 +18,7 @@ Treat a new project or subsystem, a change that needs coordination across compon
 
 ## Use a specialist when the task calls for it
 
+- Use [Conz Challenge](../conz-challenge/SKILL.md) when the user wants to stress-test their reasoning through an interview or challenge the agent's recommendation. Carry the resulting decisions into discovery or planning when the user requests that work.
 - Use [Conz Debug](../conz-debug/SKILL.md) when an unexpected failure needs diagnosis. Use [Conz Worktree](../conz-worktree/SKILL.md) when isolation is requested or needed to protect another checkout.
 - Use [Conz Execute](../conz-execute/SKILL.md) when the user asks to carry out an approved plan. Use [Conz Review Feedback](../conz-review-feedback/SKILL.md) when review findings already exist and need evaluation or fixes.
 - Use [Conz Finish](../conz-finish/SKILL.md) for a requested branch, merge, or pull-request closeout. Follow the requested target and action.

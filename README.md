@@ -1,6 +1,6 @@
 # Conz FDE
 
-Conz FDE is Constantine’s forward-deployed engineering skill set for coding agents. Its 14 skills cover the development workflow from requirements through release, handoff, and project records. Each skill is also available on its own.
+Conz FDE is Constantine’s forward-deployed engineering skill set for coding agents. Its 15 skills cover the development workflow from requirements through release, handoff, and project records. Each skill is also available on its own.
 
 ## Install with the Skills CLI
 
@@ -21,7 +21,7 @@ From a local checkout, use `npx skills add . -g --skill '*'` at the repository r
 
 ## Install in Claude Code as a plugin
 
-Claude Code users can install all 14 skills through its native plugin system. Choose one installation method for Claude Code. Run these commands in a Claude Code session. [Claude Code marketplace instructions](https://code.claude.com/docs/en/plugins/create-marketplace)
+Claude Code users can install all 15 skills through its native plugin system. Choose one installation method for Claude Code. Run these commands in a Claude Code session. [Claude Code marketplace instructions](https://code.claude.com/docs/en/plugins/create-marketplace)
 
 ```text
 /plugin marketplace add conzchung/conz-fde
@@ -38,6 +38,7 @@ Ask the agent to use `conz-fde` for a task spanning multiple stages, or name a s
 | --- | --- |
 | [`conz-fde`](skills/conz-fde/SKILL.md) | Take a change from intent through verified behavior. |
 | [`conz-discovery`](skills/conz-discovery/SKILL.md) | Clarify requirements, compare designs and interactive mockups, or audit a spec. |
+| [`conz-challenge`](skills/conz-challenge/SKILL.md) | Stress-test your reasoning or the agent’s recommendation about a design or framework choice. |
 | [`conz-plan`](skills/conz-plan/SKILL.md) | Turn an agreed design into ordered, checkable work. |
 | [`conz-execute`](skills/conz-execute/SKILL.md) | Execute or resume an approved plan and check each result. |
 | [`conz-worktree`](skills/conz-worktree/SKILL.md) | Isolate changes in a separate Git worktree. |
@@ -52,6 +53,8 @@ Ask the agent to use `conz-fde` for a task spanning multiple stages, or name a s
 | [`conz-project-records`](skills/conz-project-records/SKILL.md) | Find and maintain dated project memory and decision records with indexes. |
 
 Try “Use conz-fde to add invitation revocation while keeping expired invitations invalid. Verify the behavior.” For a read-only review, ask “Use conz-review to review my working-tree diff for regressions.”
+
+In Codex, try “Use $conz-challenge to challenge my plan to add a workflow engine for file-processing retries.” The agent checks the repo, asks for your reasoning, and gives a recommendation after hearing your answer. To switch roles, ask “Challenge your own recommendation. What’s the strongest reason it could be wrong?”
 
 For coordinated work, Conz FDE saves a Markdown spec and a linked implementation plan before product code changes. The defaults are `docs/conz-fde/specs/YYYY-MM-DD-<topic>-design.md` and `docs/conz-fde/plans/YYYY-MM-DD-<topic>-implementation.md` in the project. A destination you specify or the project's documentation convention takes precedence. Conz Execute records verification results against plan tasks so another session can resume from the same file. Contained changes can use a short design or plan in chat.
 
@@ -71,3 +74,5 @@ For a visual decision, ask `conz-discovery` to show an interactive mockup. The o
 ## Credits
 
 The instructions are original adaptations of practices from [Superpowers](https://github.com/obra/superpowers), [Karpathy Guidelines](https://github.com/multica-ai/andrej-karpathy-skills), [Vercel’s Verification skill](https://github.com/openai/plugins/blob/main/plugins/vercel/skills/verification/SKILL.md), and [Claude SDLC Skills](https://github.com/TsCarpe/claude-sdlc-skills). Conz FDE includes its own instructions for each workflow and can run by itself.
+
+Conz Challenge draws on [Google Antigravity’s `/grill-me`](https://antigravity.google/docs/commands/grill-me), [Matt Pocock’s grilling skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md), and [Buçinca et al.’s study of when to show AI recommendations](https://arxiv.org/abs/2102.09692).
