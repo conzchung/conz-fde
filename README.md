@@ -59,6 +59,8 @@ Conz Handoff, Verify, and Release can save dated Markdown records under `docs/co
 
 Use `conz-project-records` to start or maintain versioned project memory and decision records. The default entry index is `docs/conz-fde/README.md` in the project. It links to dated milestones and decisions by area and status. Short summaries in each document and the indexes let agents choose which files to open.
 
+For an existing repository, try “Use conz-project-records to onboard this repo. Reuse our existing docs and write the first checkpoint.” The agent links to existing sources from the table of contents and records one dated baseline.
+
 For a visual decision, ask `conz-discovery` to show an interactive mockup. The optional [visual companion](skills/conz-discovery/references/visual-companion.md) uses local Node.js and a browser. It can also share a static preview for feedback in chat.
 
 ## Repository layout

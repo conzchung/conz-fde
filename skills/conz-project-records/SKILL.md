@@ -1,6 +1,6 @@
 ---
 name: conz-project-records
-description: Record a dated project checkpoint, track implementation decisions and status changes, or find earlier project records. Maintains repository Markdown records and their tables of contents.
+description: Onboard an existing repo into Conz FDE, record dated checkpoints and decision status changes, or look up project records by index.
 ---
 
 # Conz Project Records
@@ -25,6 +25,15 @@ Use `docs/conz-fde/` for new project records unless the user specifies a locatio
 | [`memory/YYYY-MM-DD.md`](assets/memory-day.md) | Optional detail for a day with substantial work, linked from its monthly file. |
 | [`decisions/README.md`](assets/decision-index.md) | Table of contents for decision files, with area, status, and a short description. |
 | [`decisions/YYYY-MM-DD-<topic>.md`](assets/decision-record.md) | One decision and its rationale. Use the file stem as the ID if the project has no ID convention. |
+
+## Adopt an existing project
+
+Use this workflow when asked to onboard an existing repository into Conz FDE or adopt Conz project records.
+
+1. **Find the current sources.** Read the repository's agent instructions, README, and relevant documentation. Locate the decision index or architecture records, changelog, runbooks, and active plans or trackers where they exist. Use the current revision, code, and recorded verification to establish what can be stated about the baseline.
+2. **Add a table of contents.** Create or update the main records index, `docs/conz-fde/README.md` by default, using the project index template. Link directly to each existing source or its index, with a short description of when to open it. Keep those files at their original paths as the sources for their facts and dates. If the project already has a decision index, point to it. Add a memory or decisions index where no equivalent exists. Add or update one pointer in the repo's agent instructions, creating a short `AGENTS.md` if the project has none.
+3. **Write one dated baseline checkpoint.** Follow the checkpoint workflow below, using the existing memory location or `memory/YYYY-MM.md`. Summarize the current state or active work and link to the most relevant existing files, revision, or verification. Attribute historical claims to their sources, and distinguish recorded or unknown state from checks you actually performed. Reuse the original baseline checkpoint when refreshing the same adoption. Record later milestones as separate checkpoints.
+4. **Check the adoption.** Resolve the new links and confirm each topic points to its established source. Report the index and baseline checkpoint paths. Preserve existing files in place during adoption. Handle any requested file moves or historical backfill as separately scoped work and check affected links after a move.
 
 ## Record a checkpoint or decision
 
