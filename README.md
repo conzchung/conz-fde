@@ -55,6 +55,8 @@ Try “Use conz-fde to add invitation revocation while keeping expired invitatio
 
 For coordinated work, Conz FDE saves a Markdown spec and a linked implementation plan before product code changes. The defaults are `docs/conz-fde/specs/YYYY-MM-DD-<topic>-design.md` and `docs/conz-fde/plans/YYYY-MM-DD-<topic>-implementation.md` in the project. A destination you specify or the project's documentation convention takes precedence. Conz Execute records verification results against plan tasks so another session can resume from the same file. Contained changes can use a short design or plan in chat.
 
+Conz Handoff, Verify, and Release can save dated Markdown records under `docs/conz-fde/handoffs/`, `docs/conz-fde/verification/`, and `docs/conz-fde/releases/`. These carry resume instructions, reusable checks, and rollout and rollback steps, with links to the maintained tests and scripts.
+
 Use `conz-project-records` to start or maintain versioned project memory and decision records. The default entry index is `docs/conz-fde/README.md` in the project. It links to dated milestones and decisions by area and status. Short summaries in each document and the indexes let agents choose which files to open.
 
 For a visual decision, ask `conz-discovery` to show an interactive mockup. The optional [visual companion](skills/conz-discovery/references/visual-companion.md) uses local Node.js and a browser. It can also share a static preview for feedback in chat.
