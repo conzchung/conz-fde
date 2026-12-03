@@ -1,0 +1,9 @@
+{
+  "name": "conz-fde",
+  "version": "0.4.0",
+  "description": "Development skills for coding agents, from discovery through release and handoff.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Conz FDE"
+  }
+}

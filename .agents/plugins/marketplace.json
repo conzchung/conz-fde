@@ -1,0 +1,20 @@
+{
+  "name": "conz-fde",
+  "interface": {
+    "displayName": "Conz FDE"
+  },
+  "plugins": [
+    {
+      "name": "conz-fde",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

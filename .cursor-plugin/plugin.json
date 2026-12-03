@@ -1,0 +1,11 @@
+{
+  "name": "conz-fde",
+  "displayName": "Conz FDE",
+  "version": "0.4.0",
+  "description": "Development skills for coding agents, from discovery through release and handoff.",
+  "author": {
+    "name": "Constantine"
+  },
+  "homepage": "https://github.com/conzchung/conz-fde",
+  "skills": "./skills/"
+}

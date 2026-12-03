@@ -2,7 +2,13 @@
 
 Conz FDE is Constantine’s forward-deployed engineering skill set for coding agents. Its 15 skills cover the development workflow from requirements through release, handoff, and project records. Each skill is also available on its own.
 
-## Install with the Skills CLI
+## Installation
+
+Install Conz FDE as a plugin for [Codex](docs/install.md#codex-app-and-cli), [Claude Code](#claude-code), [GitHub Copilot CLI](docs/install.md#github-copilot-cli), [Cursor](docs/install.md#cursor), or [Gemini CLI](docs/install.md#gemini-cli). The [installation guide](docs/install.md) also covers Antigravity, Devin, Factory Droid, Grok Build, Hermes Agent, Kimi Code, Muse, OpenCode, Pi, and Qwen Code.
+
+Use one install method per agent to avoid duplicate skills. Every method uses the shared `skills/` directory.
+
+### Skills CLI
 
 With Git and Node.js 22.20 or later, run the installer and choose your agents. The same skills support Codex, Claude Code, Cursor, and other agents that read the Agent Skills format. [Supported agent targets](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) · [Agent Skills specification](https://agentskills.io/specification)
 
@@ -10,18 +16,18 @@ With Git and Node.js 22.20 or later, run the installer and choose your agents. T
 npx skills add conzchung/conz-fde -g --skill '*'
 ```
 
-Target one or more agents explicitly when setting up a machine. Pin a release to use the same version across machines.
+Target one or more agents explicitly when setting up a machine. Append a [release tag](https://github.com/conzchung/conz-fde/releases) to the repository name, such as `@v0.4.0`, to use the same version across machines.
 
 ```bash
-npx skills add conzchung/conz-fde@v0.4.0 -g -a codex claude-code cursor --skill '*'
+npx skills add conzchung/conz-fde -g -a codex claude-code cursor --skill '*'
 npx skills add conzchung/conz-fde -g -a cursor --skill conz-review
 ```
 
 From a local checkout, use `npx skills add . -g --skill '*'` at the repository root. Omit `-g` for a project install.
 
-## Install in Claude Code as a plugin
+### Claude Code
 
-Claude Code users can install all 15 skills through its native plugin system. Choose one installation method for Claude Code. Run these commands in a Claude Code session. [Claude Code marketplace instructions](https://code.claude.com/docs/en/plugins/create-marketplace)
+Run these commands in a Claude Code session. [Claude Code marketplace instructions](https://code.claude.com/docs/en/plugins/create-marketplace)
 
 ```text
 /plugin marketplace add conzchung/conz-fde
@@ -32,7 +38,7 @@ Use `/conz-fde:conz-fde` for the main skill and `/conz-fde:conz-review` for the 
 
 ## Use
 
-Ask the agent to use `conz-fde` for a task spanning multiple stages, or name a specialist directly. In Codex, use `$conz-fde` or open `/skills`. In Claude Code, use the slash menu. In Cursor, name the skill in your prompt. Agents can also select a skill from its description. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills) · [Claude Code skills](https://code.claude.com/docs/en/skills)
+Ask the agent to use `conz-fde` for a task spanning multiple stages, or name a specialist directly. In Codex, use `/skills` to find the installed skill. In Claude Code, use the slash menu. In Cursor, name the skill in your prompt. Agents can also select a skill from its description. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills) · [Claude Code skills](https://code.claude.com/docs/en/skills)
 
 | Skill | Use it to |
 | --- | --- |
@@ -69,7 +75,8 @@ For a visual decision, ask `conz-discovery` to show an interactive mockup. The o
 ## Repository layout
 
 - `skills/<name>/SKILL.md` is the shared source for each skill.
-- `.claude-plugin/` registers the same skill set as a Claude Code plugin and marketplace.
+- `plugin.json` is the portable Agent Plugins manifest. `.agents/plugins/` is the Codex marketplace, and `.claude-plugin/` holds the Claude Code plugin and marketplace.
+- The other package manifests expose the same skill set to clients with their own formats. See the [installation guide](docs/install.md).
 
 ## Credits
 
