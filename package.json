@@ -1,8 +1,16 @@
 {
   "name": "conz-fde",
-  "version": "0.5.0",
-  "private": true,
-  "description": "Development skills for coding agents, from discovery through release and handoff.",
+  "version": "0.6.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/conzchung/conz-fde.git"
+  },
+  "homepage": "https://github.com/conzchung/conz-fde#readme",
+  "files": ["bin/", "cli/", "skills/", "docs/cli.md", "docs/install.md"],
+  "bin": { "conz-fde": "bin/conz-fde.mjs" },
+  "engines": { "node": ">=22.20.0" },
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "description": "Install and update Conz FDE skills for coding agents and review third-party skills with Skill Guard.",
   "keywords": ["pi-package", "skills"],
   "pi": {
     "skills": ["./skills"]

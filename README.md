@@ -8,6 +8,16 @@ Install Conz FDE as a plugin for [Codex](docs/install.md#codex-app-and-cli), [Cl
 
 Use one install method per agent to avoid duplicate skills. Every method uses the shared `skills/` directory.
 
+### Conz FDE CLI
+
+With Node.js 22.20 or later, preview a project install directly from the [v0.6.0 GitHub release](https://github.com/conzchung/conz-fde/releases/tag/v0.6.0). Remove `--dry-run` to install all 16 skills into `.agents/skills` in the current directory.
+
+```sh
+npx --package=https://github.com/conzchung/conz-fde/releases/download/v0.6.0/conz-fde-0.6.0.tgz conz-fde install --dry-run
+```
+
+The [CLI guide](docs/cli.md) covers installation, updates, target folders and approval of third-party skills. Installing skills leaves the optional Bash hook disabled.
+
 ### Skills CLI
 
 With Git and Node.js 22.20 or later, run the installer and choose your agents. The same skills support Codex, Claude Code, Cursor, and other agents that read the Agent Skills format. [Supported agent targets](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) · [Agent Skills specification](https://agentskills.io/specification)
@@ -16,7 +26,7 @@ With Git and Node.js 22.20 or later, run the installer and choose your agents. T
 npx skills add conzchung/conz-fde -g --skill '*'
 ```
 
-Target one or more agents explicitly when setting up a machine. Append a [release tag](https://github.com/conzchung/conz-fde/releases) to the repository name, such as `@v0.5.0`, to use the same version across machines.
+Target one or more agents explicitly when setting up a machine. Append a [release tag](https://github.com/conzchung/conz-fde/releases) to the repository name, such as `@v0.6.0`, to use the same version across machines.
 
 ```bash
 npx skills add conzchung/conz-fde -g -a codex claude-code cursor --skill '*'
@@ -87,6 +97,7 @@ Check the JSON counts for each path. Exit 0 means no patterns matched, 1 flags f
 
 ## Repository layout
 
+- `bin/conz-fde.mjs` starts the CLI. `cli/` contains installation, update and review logic.
 - `skills/<name>/SKILL.md` is the shared source for each skill.
 - `plugin.json` is the portable Agent Plugins manifest. `.agents/plugins/` is the Codex marketplace, and `.claude-plugin/` holds the Claude Code plugin and marketplace.
 - The other package manifests expose the same skill set to clients with their own formats. See the [installation guide](docs/install.md).

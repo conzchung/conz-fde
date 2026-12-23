@@ -6,6 +6,8 @@ Start a fresh agent session after installation and look for `conz-fde` in its sk
 
 Installing the skills leaves the [optional Skill Guard hook](../skills/conz-skill-guard/references/hook.md) disabled. You can [audit a skill](../README.md#audit-a-skill) without it.
 
+For direct installation into a skills folder, the [Conz FDE CLI](cli.md) manages the copies it installs. Choose the CLI or the native plugin for each agent.
+
 ## Codex App and CLI
 
 Run these commands in a terminal. In the Codex app, you can also register `conzchung/conz-fde` using **Add plugin marketplace** in the Plugins Directory, then install Conz FDE from that marketplace. [Codex plugin packaging](https://developers.openai.com/plugins/build/plugins)
