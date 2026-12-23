@@ -21,6 +21,7 @@ Treat a new project or subsystem, a change that needs coordination across compon
 - Use [Conz Challenge](../conz-challenge/SKILL.md) when the user wants to stress-test their reasoning through an interview or challenge the agent's recommendation. Carry the resulting decisions into discovery or planning when the user requests that work.
 - Use [Conz Debug](../conz-debug/SKILL.md) when an unexpected failure needs diagnosis. Use [Conz Worktree](../conz-worktree/SKILL.md) when isolation is requested or needed to protect another checkout.
 - Use [Conz Execute](../conz-execute/SKILL.md) when the user asks to carry out an approved plan. Use [Conz Review Feedback](../conz-review-feedback/SKILL.md) when review findings already exist and need evaluation or fixes.
+- Use [Conz Skill Guard](../conz-skill-guard/SKILL.md) to audit agent skills and their bundled scripts before installation or after updates.
 - Use [Conz Finish](../conz-finish/SKILL.md) for a requested branch, merge, or pull-request closeout. Follow the requested target and action.
 - Use [Conz Project Records](../conz-project-records/SKILL.md) when asked to set up, find, or maintain long-term project records. For related work in a project with established records, consult the relevant decision before acting and update the records when a consequential decision changes or a verified project milestone is reached.
 

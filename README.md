@@ -1,6 +1,6 @@
 # Conz FDE
 
-Conz FDE is Constantine’s forward-deployed engineering skill set for coding agents. Its 15 skills cover the development workflow from requirements through release, handoff, and project records. Each skill is also available on its own.
+Conz FDE is Constantine’s forward-deployed engineering skill set for coding agents. Its 16 skills cover the development workflow from requirements through release, handoff, and project records. Each skill is also available on its own.
 
 ## Installation
 
@@ -16,7 +16,7 @@ With Git and Node.js 22.20 or later, run the installer and choose your agents. T
 npx skills add conzchung/conz-fde -g --skill '*'
 ```
 
-Target one or more agents explicitly when setting up a machine. Append a [release tag](https://github.com/conzchung/conz-fde/releases) to the repository name, such as `@v0.4.0`, to use the same version across machines.
+Target one or more agents explicitly when setting up a machine. Append a [release tag](https://github.com/conzchung/conz-fde/releases) to the repository name, such as `@v0.5.0`, to use the same version across machines.
 
 ```bash
 npx skills add conzchung/conz-fde -g -a codex claude-code cursor --skill '*'
@@ -51,6 +51,7 @@ Ask the agent to use `conz-fde` for a task spanning multiple stages, or name a s
 | [`conz-implement`](skills/conz-implement/SKILL.md) | Implement a focused change and check the affected behavior. |
 | [`conz-debug`](skills/conz-debug/SKILL.md) | Reproduce an unexplained failure and isolate its cause. |
 | [`conz-review`](skills/conz-review/SKILL.md) | Challenge a technical decision or review a diff for defects. |
+| [`conz-skill-guard`](skills/conz-skill-guard/SKILL.md) | Audit agent skills, scripts, and sources before installing or updating them. |
 | [`conz-review-feedback`](skills/conz-review-feedback/SKILL.md) | Evaluate and address existing review feedback. |
 | [`conz-verify`](skills/conz-verify/SKILL.md) | Derive acceptance cases or verify a complete user flow. |
 | [`conz-finish`](skills/conz-finish/SKILL.md) | Wrap up a branch, merge locally, or prepare its pull request. |
@@ -72,6 +73,18 @@ For an existing repository, try “Use conz-project-records to onboard this repo
 
 For a visual decision, ask `conz-discovery` to show an interactive mockup. The optional [visual companion](skills/conz-discovery/references/visual-companion.md) uses local Node.js and a browser. It can also share a static preview for feedback in chat.
 
+### Audit a skill
+
+Try “Use conz-skill-guard to review this skill folder before I install it. Explain what data it can access and where it might send it.”
+
+From a trusted checkout, scan the bundled skills locally with Node.js 22.20 or later. Replace `skills` with a candidate directory to review a different collection.
+
+```sh
+node skills/conz-skill-guard/scripts/scan.mjs skills
+```
+
+Check the JSON counts for each path. Exit 0 means no patterns matched, 1 flags findings, and 2 signals incomplete coverage. Review the instructions and scripts even after a clean scan. The [optional Bash hook](skills/conz-skill-guard/references/hook.md) requires separate setup.
+
 ## Repository layout
 
 - `skills/<name>/SKILL.md` is the shared source for each skill.
@@ -83,3 +96,5 @@ For a visual decision, ask `conz-discovery` to show an interactive mockup. The o
 The instructions are original adaptations of practices from [Superpowers](https://github.com/obra/superpowers), [Karpathy Guidelines](https://github.com/multica-ai/andrej-karpathy-skills), [Vercel’s Verification skill](https://github.com/openai/plugins/blob/main/plugins/vercel/skills/verification/SKILL.md), and [Claude SDLC Skills](https://github.com/TsCarpe/claude-sdlc-skills). Conz FDE includes its own instructions for each workflow and can run by itself.
 
 Conz Challenge draws on [Google Antigravity’s `/grill-me`](https://antigravity.google/docs/commands/grill-me), [Matt Pocock’s grilling skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md), and [Buçinca et al.’s study of when to show AI recommendations](https://arxiv.org/abs/2102.09692).
+
+Conz Skill Guard adapts detection rules from [Tom Tang’s Skill Guard](https://github.com/tombelieber/tomstack/tree/826ee2be3927be98a9e95695a1bd41be5d5ee78f/tools/skill-guard) under the [MIT license](skills/conz-skill-guard/LICENSE.tomstack).
