@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "conz-fde",
-  "version": "0.6.0",
-  "description": "Development skills for discovery, planning, implementation, debugging, review, verification, release, and handoff.",
+  "version": "0.7.0",
+  "description": "Skills for software development, model training, release and handoff.",
   "author": {
     "name": "Constantine"
   },

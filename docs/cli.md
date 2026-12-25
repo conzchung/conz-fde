@@ -4,14 +4,14 @@ Use the CLI to install Conz skills, update the copies it manages or review a thi
 
 ## Install the released command
 
-Use Node.js 22.20 or later. Install the versioned package from GitHub to make `conz-fde` available in your terminal.
+Use Node.js 22.20 or later. Install the versioned package from npm to make `conz-fde` available in your terminal.
 
 ```sh
-npm install --global --ignore-scripts https://github.com/conzchung/conz-fde/releases/download/v0.6.0/conz-fde-0.6.0.tgz
+npm install --global --ignore-scripts conz-fde@0.7.0
 conz-fde --version
 ```
 
-The command should print `0.6.0`. The [GitHub release](https://github.com/conzchung/conz-fde/releases/tag/v0.6.0) includes the package and its SHA-256 checksum. You can also [preview a project install with npx](../README.md#conz-fde-cli) without a global installation.
+The command should print `0.7.0`. The [GitHub release](https://github.com/conzchung/conz-fde/releases/tag/v0.7.0) includes the [same package](https://github.com/conzchung/conz-fde/releases/download/v0.7.0/conz-fde-0.7.0.tgz) and its [SHA-256 checksum](https://github.com/conzchung/conz-fde/releases/download/v0.7.0/conz-fde-0.7.0.tgz.sha256). You can also [preview a project install with npx](../README.md#conz-fde-cli) without a global installation.
 
 ## Run from a trusted checkout
 

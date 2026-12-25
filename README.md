@@ -1,6 +1,6 @@
 # Conz FDE
 
-Conz FDE is Constantine’s forward-deployed engineering skill set for coding agents. The 17 skills in this checkout cover software development, iterative model training, release, handoff, and project records. Each skill is also available on its own.
+Conz FDE is Constantine’s forward-deployed engineering skill set for coding agents. The 17 skills cover software development, iterative model training, release, handoff, and project records. Each skill is also available on its own.
 
 ## Installation
 
@@ -10,10 +10,10 @@ Use one install method per agent to avoid duplicate skills. Every method uses th
 
 ### Conz FDE CLI
 
-With Node.js 22.20 or later, preview a project install directly from the [v0.6.0 GitHub release](https://github.com/conzchung/conz-fde/releases/tag/v0.6.0). Remove `--dry-run` to install the 16 skills in that release into `.agents/skills` in the current directory.
+With Node.js 22.20 or later, preview a project install from npm. Remove `--dry-run` to install all 17 skills into `.agents/skills` in the current directory.
 
 ```sh
-npx --package=https://github.com/conzchung/conz-fde/releases/download/v0.6.0/conz-fde-0.6.0.tgz conz-fde install --dry-run
+npx conz-fde@0.7.0 install --dry-run
 ```
 
 The [CLI guide](docs/cli.md) covers installation, updates, target folders and approval of third-party skills. Installing skills leaves the optional Bash hook disabled.
@@ -26,7 +26,7 @@ With Git and Node.js 22.20 or later, run the installer and choose your agents. T
 npx skills add conzchung/conz-fde -g --skill '*'
 ```
 
-Target one or more agents explicitly when setting up a machine. Append a [release tag](https://github.com/conzchung/conz-fde/releases) to the repository name, such as `@v0.6.0`, to use the same version across machines.
+Target one or more agents explicitly when setting up a machine. Append a [release tag](https://github.com/conzchung/conz-fde/releases) to the repository name, such as `@v0.7.0`, to use the same version across machines.
 
 ```bash
 npx skills add conzchung/conz-fde -g -a codex claude-code cursor --skill '*'
@@ -88,7 +88,7 @@ Analysis uses existing results by default. One round can span multiple epochs. A
 
 The skill uses the project’s trainer. A private [study record](skills/conz-training/assets/study.md) carries hypotheses, failed experiments and checkpoint history across sessions. The [session record](skills/conz-training/assets/session.md) captures the budget, alternatives, actual results and next parent. The [decision guide](skills/conz-training/references/decisions.md) includes an optional local progress check.
 
-For a project-local install before the next release, run `node /path/to/conz-fde/bin/conz-fde.mjs install conz-training` in your training project using the path to this checkout.
+To install just the training specialist in a project, run `npx conz-fde@0.7.0 install conz-training` there. If you already manage a subset of skills with the CLI, `update` preserves that selection. Use `install` to add the new specialist.
 
 ### Project records
 
