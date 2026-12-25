@@ -1,6 +1,6 @@
 # Conz FDE
 
-Conz FDE is Constantine’s forward-deployed engineering skill set for coding agents. Its 16 skills cover the development workflow from requirements through release, handoff, and project records. Each skill is also available on its own.
+Conz FDE is Constantine’s forward-deployed engineering skill set for coding agents. The 17 skills in this checkout cover software development, iterative model training, release, handoff, and project records. Each skill is also available on its own.
 
 ## Installation
 
@@ -10,7 +10,7 @@ Use one install method per agent to avoid duplicate skills. Every method uses th
 
 ### Conz FDE CLI
 
-With Node.js 22.20 or later, preview a project install directly from the [v0.6.0 GitHub release](https://github.com/conzchung/conz-fde/releases/tag/v0.6.0). Remove `--dry-run` to install all 16 skills into `.agents/skills` in the current directory.
+With Node.js 22.20 or later, preview a project install directly from the [v0.6.0 GitHub release](https://github.com/conzchung/conz-fde/releases/tag/v0.6.0). Remove `--dry-run` to install the 16 skills in that release into `.agents/skills` in the current directory.
 
 ```sh
 npx --package=https://github.com/conzchung/conz-fde/releases/download/v0.6.0/conz-fde-0.6.0.tgz conz-fde install --dry-run
@@ -55,6 +55,7 @@ Ask the agent to use `conz-fde` for a task spanning multiple stages, or name a s
 | [`conz-fde`](skills/conz-fde/SKILL.md) | Take a change from intent through verified behavior. |
 | [`conz-discovery`](skills/conz-discovery/SKILL.md) | Clarify requirements, compare designs and interactive mockups, or audit a spec. |
 | [`conz-challenge`](skills/conz-challenge/SKILL.md) | Stress-test your reasoning or the agent’s recommendation about a design or framework choice. |
+| [`conz-training`](skills/conz-training/SKILL.md) | Analyze model results, run one training round or supervise a time-bounded research loop. |
 | [`conz-plan`](skills/conz-plan/SKILL.md) | Turn an agreed design into ordered, checkable work. |
 | [`conz-execute`](skills/conz-execute/SKILL.md) | Execute or resume an approved plan and check each result. |
 | [`conz-worktree`](skills/conz-worktree/SKILL.md) | Isolate changes in a separate Git worktree. |
@@ -72,6 +73,24 @@ Ask the agent to use `conz-fde` for a task spanning multiple stages, or name a s
 Try “Use conz-fde to add invitation revocation while keeping expired invitations invalid. Verify the behavior.” For a read-only review, ask “Use conz-review to review my working-tree diff for regressions.”
 
 In Codex, try “Use $conz-challenge to challenge my plan to add a workflow engine for file-processing retries.” The agent checks the repo, asks for your reasoning, and gives a recommendation after hearing your answer. To switch roles, ask “Challenge your own recommendation. What’s the strongest reason it could be wrong?”
+
+### Model training
+
+Use `$conz-training` directly or ask `$conz-fde` to route the request. The three modes share the same research history.
+
+| Mode | Example request |
+| --- | --- |
+| Analysis | “Use $conz-training to compare our checkpoints and explain why recall stalled.” |
+| Single round | “Use $conz-training to fine-tune from the strongest eligible checkpoint for one round, evaluate it and stop.” |
+| Autonomous loop | “Use $conz-training to iterate for 90 minutes. Improve recall, preserve our safety checks and report each round.” |
+
+Analysis uses existing results by default. One round can span multiple epochs. A loop needs a duration, deadline or start and end time, with time reserved for evaluation and shutdown.
+
+The skill uses the project’s trainer. A private [study record](skills/conz-training/assets/study.md) carries hypotheses, failed experiments and checkpoint history across sessions. The [session record](skills/conz-training/assets/session.md) captures the budget, alternatives, actual results and next parent. The [decision guide](skills/conz-training/references/decisions.md) includes an optional local progress check.
+
+For a project-local install before the next release, run `node /path/to/conz-fde/bin/conz-fde.mjs install conz-training` in your training project using the path to this checkout.
+
+### Project records
 
 For coordinated work, Conz FDE saves a Markdown spec and a linked implementation plan before product code changes. The defaults are `docs/conz-fde/specs/YYYY-MM-DD-<topic>-design.md` and `docs/conz-fde/plans/YYYY-MM-DD-<topic>-implementation.md` in the project. A destination you specify or the project's documentation convention takes precedence. Conz Execute records verification results against plan tasks so another session can resume from the same file. Contained changes can use a short design or plan in chat.
 

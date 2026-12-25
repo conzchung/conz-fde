@@ -1,6 +1,6 @@
 # Install Conz FDE by agent
 
-Use this guide to install all 16 Conz FDE skills in your agent. For a subset of skills or a project-local install, use the [Skills CLI](../README.md#skills-cli).
+Use this guide to install the Conz FDE skills in your agent. The available skills depend on the installed version. For a subset of skills or a project-local install, use the [Skills CLI](../README.md#skills-cli).
 
 Start a fresh agent session after installation and look for `conz-fde` in its skill list. You can also ask it to use `conz-fde` for a multi-stage software task or `conz-review` for a review.
 

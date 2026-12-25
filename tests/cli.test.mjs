@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -48,12 +48,25 @@ test('help, validation, preview, full install and inventory in the caller projec
   writeFileSync(config, '{}');
   run(0, ['install']);
   const list = run(0, ['list']);
-  assert.equal(list.match(/\binstalled\b/g)?.length, 16);
+  const bundled = readdirSync(join(root, 'skills')).filter(name => existsSync(join(root, 'skills', name, 'SKILL.md')));
+  assert.equal(list.match(/\binstalled\b/g)?.length, bundled.length);
+  for (const name of bundled) assert.ok(existsSync(join(skills, name, 'SKILL.md')), name);
   assert.match(list, /personal/);
   assert.match(run(0, ['install']), /up to date/i);
   assert.equal(read(config), '{}');
   assert.ok(!existsSync(join(cwd, '.agents/hooks.json')));
   assert.equal(read(join(skills, 'conz-fde/SKILL.md')), read(join(root, 'skills/conz-fde/SKILL.md')));
+});
+
+test('training specialist installs standalone with its session record and without the dispatcher', t => {
+  const { skills, run } = fixture(t);
+  const name = 'conz-training';
+  run(0, ['install', name]);
+  for (const file of ['SKILL.md', 'assets/session.md', 'assets/study.md', 'references/decisions.md', 'scripts/progress.mjs']) {
+    assert.equal(read(join(skills, name, file)), read(join(root, 'skills', name, file)));
+  }
+  assert.ok(!existsSync(join(skills, 'conz-fde')));
+  assert.match(run(0, ['install', name]), /up to date/i);
 });
 
 test('global install is explicit and limited to the requested skills and agent', t => {
