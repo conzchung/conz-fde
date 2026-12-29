@@ -1,6 +1,6 @@
 {
   "name": "conz-fde",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Skills for software development, model training, release and handoff.",
   "skills": "./skills/",
   "interface": {

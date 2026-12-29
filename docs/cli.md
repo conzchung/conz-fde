@@ -4,14 +4,14 @@ Use the CLI to install Conz skills, update the copies it manages or review a thi
 
 ## Install the released command
 
-Use Node.js 22.20 or later. Install the versioned package from npm to make `conz-fde` available in your terminal.
+Use Node.js 22.20 or later. Install the latest released package from npm to make `conz-fde` available in your terminal.
 
 ```sh
-npm install --global --ignore-scripts conz-fde@0.7.0
+npm install --global --ignore-scripts conz-fde@latest
 conz-fde --version
 ```
 
-The command should print `0.7.0`. The [GitHub release](https://github.com/conzchung/conz-fde/releases/tag/v0.7.0) includes the [same package](https://github.com/conzchung/conz-fde/releases/download/v0.7.0/conz-fde-0.7.0.tgz) and its [SHA-256 checksum](https://github.com/conzchung/conz-fde/releases/download/v0.7.0/conz-fde-0.7.0.tgz.sha256). You can also [preview a project install with npx](../README.md#conz-fde-cli) without a global installation.
+Compare the printed version with the [GitHub releases](https://github.com/conzchung/conz-fde/releases). For reproducible installs, replace `latest` with a published version. You can also [preview a project install with npx](../README.md#conz-fde-cli) without a global installation.
 
 ## Run from a trusted checkout
 
@@ -50,7 +50,25 @@ The project is the current directory. Agents sharing a folder see the same insta
 
 `update` selects the highest stable `vX.Y.Z` tag from `conzchung/conz-fde` and checks the checkout against the advertised commit. Use `update --bundled` to sync from the current CLI package offline. Pass skill names to narrow either update. Both update only previously managed Conz skills. Run `install` from a newer CLI to add newly bundled skills. To upgrade the command itself, reinstall its package.
 
-Keep `conz-fde-lock.json` next to the skills directory. It records managed versions and file digests. The CLI refuses downgrades, changed files, unmanaged collisions and symlinked destinations. Preserve local work and restore the recorded version before retrying an update. If a process dies during a write, check that no other install is running and inspect `.conz-fde-stage` alongside the lockfile. Compare its `old.*` backups with the inventory and active directories before recovering and moving the stage aside.
+Keep `conz-fde-lock.json` next to the skills directory. It records managed versions and file digests. The CLI refuses downgrades, changed files and symlinked destinations. Ordinary installs also refuse unmanaged copies. Preserve local work and restore the recorded version before retrying an update. If a process dies during a write, check that no other install is running and inspect `.conz-fde-stage` alongside the lockfile. Compare its `old.*` backups with the inventory and active directories before recovering and moving the stage aside.
+
+## Shared installation for Codex and Gemini desktop
+
+Use `--shared` with Conz FDE 0.8.0 or later when both apps use the same home directory and Gemini desktop supports `~/.gemini/config/skills.json`. This is a separate target from the Gemini CLI extension and the project and global folders above.
+
+```sh
+conz-fde install --shared --dry-run
+conz-fde install --shared
+conz-fde list --shared
+conz-fde update --shared --dry-run
+conz-fde update --shared
+```
+
+- **Scope.** The CLI puts one copy in `~/.codex/skills` and records digests in `~/.codex/conz-fde-lock.json`. It adds only the selected names to the Gemini `include_only` list for that directory. For a subset, try `conz-fde install --shared conz-fde conz-discovery`. Use this flag on its own without `--global` or `--agent`. Guard commands keep their existing targets.
+- **Existing installations.** A shared install can adopt an unmanaged Codex copy if all files and executable flags match. Preview reports each adoption. Different copies and duplicate installations in the checked user or Gemini plugin directories stop the operation. Back up edits and resolve the duplicate before retrying. The CLI leaves other installations in place.
+- **Verification.** `list --shared` reports local inventory and Gemini registration. Check discovery in fresh sessions, especially if a project or another plugin supplies its own copy. The CLI does not change running sessions.
+- **Updates.** Update only managed skills and repair missing registrations. The normal update uses the latest stable GitHub tag. If the installed package is ahead of the published tag, use `conz-fde update --shared --bundled` for the offline package. A push to a branch alone does not change installed skills.
+- **Recovery.** For an interrupted install inspect `~/.codex/.conz-fde-stage` before retrying. When replacing an existing Gemini file, the CLI saves its original content as `gemini-original.json` there until the operation finishes. Compare with current settings before restoring anything.
 
 ## Review a third-party skill
 

@@ -72,8 +72,8 @@ export function materialize(root, snapshot) {
 }
 
 // Stage outside agent discovery. Keep backups if an interrupted transaction needs recovery.
-export function commit(base, changes, receipt) {
-  if (!changes.length) return;
+export function commit(base, changes, receipt, shared) {
+  if (!changes.length && !shared?.additions.length) return;
   const skills = join(base, 'skills');
   const stage = join(base, '.conz-fde-stage');
   const lock = join(base, 'conz-fde-lock.json');
@@ -85,7 +85,7 @@ export function commit(base, changes, receipt) {
   try {
     if (!directory(skills)) mkdirSync(skills);
     for (const item of changes) {
-      materialize(join(stage, item.name), item);
+      if (!item.adopt) materialize(join(stage, item.name), item);
     }
     if (receipt) {
       const info = stat(lock);
@@ -94,8 +94,12 @@ export function commit(base, changes, receipt) {
       if (original !== receipt.original) throw new Error('Installation inventory changed. Retry.');
       writeFileSync(join(stage, 'receipt.json'), JSON.stringify(receipt.entries, null, 2) + '\n');
     }
-    for (const { name, previous } of changes) {
+    for (const { name, previous, adopt, digest } of changes) {
       const dest = join(skills, name);
+      if (adopt) {
+        if (capture(dest).digest !== digest) throw new Error(`${name} changed during adoption.`);
+        continue;
+      }
       const backup = join(stage, 'old.' + name);
       if (previous) {
         renameSync(dest, backup);
@@ -107,14 +111,17 @@ export function commit(base, changes, receipt) {
       renameSync(join(stage, name), dest);
       undo.push(() => renameSync(dest, join(stage, name)));
     }
+    if (shared) shared.apply(stage, undo);
     if (receipt) renameSync(join(stage, 'receipt.json'), lock);
   } catch (error) {
-    try {
-      for (const restore of undo.reverse()) restore();
-    } catch {
-      cleanup = false;
-      throw new Error(`Rollback incomplete. Preserve and inspect ${stage}.`);
+    for (const restore of undo.reverse()) {
+      try {
+        restore();
+      } catch {
+        cleanup = false;
+      }
     }
+    if (!cleanup) throw new Error(`Rollback incomplete. Preserve and inspect ${stage}.`);
     throw error;
   } finally {
     if (cleanup) rmSync(stage, { recursive: true, force: true });

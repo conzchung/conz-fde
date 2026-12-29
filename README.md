@@ -13,10 +13,22 @@ Use one install method per agent to avoid duplicate skills. Every method uses th
 With Node.js 22.20 or later, preview a project install from npm. Remove `--dry-run` to install all 17 skills into `.agents/skills` in the current directory.
 
 ```sh
-npx conz-fde@0.7.0 install --dry-run
+npx conz-fde@latest install --dry-run
 ```
 
 The [CLI guide](docs/cli.md) covers installation, updates, target folders and approval of third-party skills. Installing skills leaves the optional Bash hook disabled.
+
+### Share skills between Codex and Gemini desktop
+
+With Conz FDE 0.8.0 or later, keep one copy of the skills for both apps. Check `conz-fde --version` or [build from a trusted checkout](docs/cli.md#run-from-a-trusted-checkout).
+
+```sh
+conz-fde install --shared --dry-run
+conz-fde install --shared
+conz-fde list --shared
+```
+
+This registers selected skills from `~/.codex/skills` in Gemini desktop. [Shared installation and updates](docs/cli.md#shared-installation-for-codex-and-gemini-desktop) explains what happens to existing copies and how to update both apps together.
 
 ### Skills CLI
 
@@ -68,7 +80,7 @@ Ask the agent to use `conz-fde` for a task spanning multiple stages, or name a s
 | [`conz-finish`](skills/conz-finish/SKILL.md) | Wrap up a branch, merge locally, or prepare its pull request. |
 | [`conz-release`](skills/conz-release/SKILL.md) | Prepare a release, plan rollback, or verify a deployment. |
 | [`conz-handoff`](skills/conz-handoff/SKILL.md) | Pass work to another session and check for drift on resume. |
-| [`conz-project-records`](skills/conz-project-records/SKILL.md) | Find and maintain dated project memory and decision records with indexes. |
+| [`conz-project-records`](skills/conz-project-records/SKILL.md) | Maintain project principles, measurable goals, dated checkpoints and decisions. |
 
 Try “Use conz-fde to add invitation revocation while keeping expired invitations invalid. Verify the behavior.” For a read-only review, ask “Use conz-review to review my working-tree diff for regressions.”
 
@@ -88,7 +100,7 @@ Analysis uses existing results by default. One round can span multiple epochs. A
 
 The skill uses the project’s trainer. A private [study record](skills/conz-training/assets/study.md) carries hypotheses, failed experiments and checkpoint history across sessions. The [session record](skills/conz-training/assets/session.md) captures the budget, alternatives, actual results and next parent. The [decision guide](skills/conz-training/references/decisions.md) includes an optional local progress check.
 
-To install just the training specialist in a project, run `npx conz-fde@0.7.0 install conz-training` there. If you already manage a subset of skills with the CLI, `update` preserves that selection. Use `install` to add the new specialist.
+To install just the training specialist in a project, run `npx conz-fde@latest install conz-training` there. If you already manage a subset of skills with the CLI, `update` preserves that selection. Use `install` to add the new specialist.
 
 ### Project records
 
@@ -99,6 +111,20 @@ Conz Handoff, Verify, and Release can save dated Markdown records under `docs/co
 Use `conz-project-records` to start or maintain versioned project memory and decision records. The default entry index is `docs/conz-fde/README.md` in the project. It links to dated milestones and decisions by area and status. Short summaries in each document and the indexes let agents choose which files to open.
 
 For an existing repository, try “Use conz-project-records to onboard this repo. Reuse our existing docs and write the first checkpoint.” The agent links to existing sources from the table of contents and records one dated baseline.
+
+### Principles and goals
+
+Try “Use conz-project-records to capture our purpose, principles and measurable goals. Link existing sources and flag targets we haven't agreed on.”
+
+By default, keep the essentials on one page in [the project index](skills/conz-project-records/assets/project-index.md) at `docs/conz-fde/README.md`. A checkout team might write the following.
+
+- **Purpose** — Help customers complete an order even when a payment request times out.
+- **Principle** — A retry must never charge the customer twice, even if a faster retry would improve completion.
+- **Goal** — Raise the share of timed-out orders completed within five minutes from 80% to 90% this quarter. Track retry latency separately.
+
+Link to existing policies and scorecards where they already live. When a topic needs more detail or separate maintenance, use the optional [principles](skills/conz-project-records/assets/principles.md) or [goals](skills/conz-project-records/assets/goals.md) template and link it from the index. Existing projects can keep their layout.
+
+Ask “Use conz-discovery to compare the retry options against our goals. What evidence would change the choice?” Or ask “Use conz-challenge to self-check that recommendation against our principles.” Both skills can use existing project guidance directly.
 
 For a visual decision, ask `conz-discovery` to show an interactive mockup. The optional [visual companion](skills/conz-discovery/references/visual-companion.md) uses local Node.js and a browser. It can also share a static preview for feedback in chat.
 

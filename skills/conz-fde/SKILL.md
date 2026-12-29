@@ -7,6 +7,12 @@ description: Guide multi-stage software changes from intent and planning through
 
 Guide software changes from the requested outcome through evidence of the result. Choose the amount of process from the task and its consequences.
 
+## Use project priorities for consequential choices
+
+Read the project's instructions and the purpose, principles and goals in its records index (`docs/conz-fde/README.md` by default). Follow relevant links for details and subsystem measures. Use the original sources when no index exists. If guidance is missing, work from the request and flag material assumptions. Routine work needs no new records.
+
+Apply current hard requirements first, then compare eligible options against the agreed outcome. A local metric can improve while the project outcome worsens. Treat proposals as provisional. If the choice hinges on missing evidence, identify the smallest comparison that could change it. Carry the deciding rule, measure and evidence into the applicable acceptance criteria and verification.
+
 ## Choose the path
 
 Treat a new project or subsystem, a change that needs coordination across components or owners, and work intended for handoff as coordinated.
@@ -24,7 +30,7 @@ Treat a new project or subsystem, a change that needs coordination across compon
 - Use [Conz Execute](../conz-execute/SKILL.md) when the user asks to carry out an approved plan. Use [Conz Review Feedback](../conz-review-feedback/SKILL.md) when review findings already exist and need evaluation or fixes.
 - Use [Conz Skill Guard](../conz-skill-guard/SKILL.md) to audit agent skills and their bundled scripts before installation or after updates.
 - Use [Conz Finish](../conz-finish/SKILL.md) for a requested branch, merge, or pull-request closeout. Follow the requested target and action.
-- Use [Conz Project Records](../conz-project-records/SKILL.md) when asked to set up, find, or maintain long-term project records. For related work in a project with established records, consult the relevant decision before acting and update the records when a consequential decision changes or a verified project milestone is reached.
+- Use [Conz Project Records](../conz-project-records/SKILL.md) to find or maintain project principles, measurable goals, decisions and checkpoints. For related work in a project with established records, consult the relevant decision before acting and update the records when a consequential decision changes or a verified project milestone is reached.
 
 ## Write Markdown for selective reading
 

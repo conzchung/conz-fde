@@ -7,6 +7,12 @@ description: Stress-test a software design, framework choice, or plan through an
 
 Help the user make and defend a decision in their own words. The user owns the trade-offs and the final call.
 
+## Ground the interview or self-check
+
+For consequential trade-offs, read the principles and goals in the project index (`docs/conz-fde/README.md` by default) or their original sources. Follow relevant links. If absent, use the stated outcome and flag material assumptions. Distinguish current requirements from preferences and unaccepted proposals.
+
+Test whether a subsystem gain advances the project outcome. Compare options on the same evidence and rule out any that violate a hard requirement. Where evidence is missing, identify the smallest fair test, the predicted result, what would reverse the choice and when to stop. Keep proposed tests distinct from observed results.
+
 ## Run the interview
 
 1. Identify the decision and the outcome it should serve. Check relevant code, tests, docs, or other available evidence before asking the user. Bring what you find into the conversation. Ask the user about priorities, judgment, and constraints that the evidence cannot settle.

@@ -10,13 +10,16 @@ Establish what should be built, who needs it, and how they will know it works.
 ## Establish intent
 
 - Read the request, the relevant repository instructions and behavior, and any supplied requirements or decisions. Start from what is already known.
+- For meaningful trade-offs, read the principles and goals in the project index (`docs/conz-fde/README.md` by default) and any linked sources that apply. Identify the project outcome the subsystem should advance. Distinguish accepted requirements from preferences and proposals. If there is no index, use existing guidance, the request and available evidence.
 - State the outcome, affected users or callers, current behavior, and constraints that could change the design. Attribute supplied requirements to their source and mark assumptions as assumptions.
 - Ask a focused question when the answer would materially change scope, behavior, or a hard-to-reverse choice. When a reasonable default is reversible, state it and move forward within the requested scope.
 - Turn the outcome into observable acceptance criteria. Cover the significant normal case and the failure, permission, compatibility, or boundary cases that matter for this change.
 
 ## Choose an approach
 
-Compare viable approaches when they lead to meaningful trade-offs. Explain your recommendation in terms of the existing system and the user's success criteria. A contained change can use a short design in chat. If feasibility is uncertain, propose a small experiment with a question and a stopping condition.
+Check hard requirements first. Compare viable approaches against the same project outcome and relevant subsystem measures. Explain the deciding trade-off. Carry applicable rules and agreed targets into acceptance criteria with links to their sources. A contained change can use a short design in chat.
+
+If the choice depends on an untested claim, design the smallest comparison that could change it. State the baseline, alternative, matched inputs, predicted effect, what would disprove it and when to stop. Run only authorized checks. Separate observations from predictions and record the result or remaining uncertainty with the recommendation.
 
 ## Save the design spec
 

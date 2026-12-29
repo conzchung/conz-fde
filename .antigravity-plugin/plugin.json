@@ -1,7 +1,7 @@
 {
   "name": "conz-fde",
   "displayName": "Conz FDE",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Skills for software development, model training, release and handoff.",
   "author": {
     "name": "Constantine"

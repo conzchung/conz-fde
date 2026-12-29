@@ -2,9 +2,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { capture, checkName, commit, directory, display, stat } from './files.mjs';
+import { sharedConfig } from './shared.mjs';
 import { bundle, compare, latest, temporary, version } from './source.mjs';
 
 export function target(options) {
+  if (options.shared && (options.global || options.agent !== undefined)) {
+    throw new Error('Use --shared on its own, without --global or --agent.');
+  }
   const agents = new Map([
     ['codex', '.agents'], ['claude-code', '.claude'],
     ['cursor', options.global ? '.cursor' : '.agents'],
@@ -12,7 +16,7 @@ export function target(options) {
   ]);
   const folder = agents.get(options.agent ?? 'codex');
   if (!folder) throw new Error('Choose an agent from ' + [...agents.keys()].join(', '));
-  const base = join(options.global ? homedir() : process.cwd(), folder);
+  const base = options.shared ? join(homedir(), '.codex') : join(options.global ? homedir() : process.cwd(), folder);
   if (directory(base)) directory(join(base, 'skills'));
   return base;
 }
@@ -47,12 +51,14 @@ function shipped(root) {
   return names;
 }
 
-export function list(base) {
+export function list(base, options = {}) {
+  const shared = options.shared && sharedConfig();
   const { entries } = inventory(base);
   const path = join(base, 'skills');
   const disk = directory(path) ? readdirSync(path).filter(name => !name.startsWith('.')) : [];
   console.log(path);
   for (const name of [...new Set([...shipped(bundle), ...disk, ...Object.keys(entries)])].sort()) {
+    if (shared && !name.startsWith('conz-')) continue;
     const record = Object.hasOwn(entries, name) ? entries[name] : null;
     let state = disk.includes(name) ? 'unmanaged' : 'available';
     if (record) {
@@ -65,7 +71,8 @@ export function list(base) {
         }
       }
     }
-    console.log(display(name).padEnd(28), state, record?.version ?? '');
+    const status = shared ? [shared.included.has(name) ? 'Gemini: included' : 'Gemini: missing'] : [];
+    console.log(display(name).padEnd(28), state, record?.version ?? '', ...status);
   }
 }
 
@@ -79,6 +86,7 @@ export async function manage(command, base, names, options) {
       throw new Error('Choose a Conz skill managed by this CLI.');
     }
   }
+  const shared = options.shared && sharedConfig(chosen);
   return temporary(dir => {
     const source = update && !options.bundled ? latest(dir) : { root: bundle, version };
     const available = shipped(source.root);
@@ -95,19 +103,26 @@ export async function manage(command, base, names, options) {
         if (capture(dest).digest !== prior.digest) throw new Error(`Local changes to ${name}. Preserve them before updating.`);
         if (prior.version === source.version && prior.digest === item.digest) continue;
         if (!update) throw new Error(`${name} is installed. Use update to change versions.`);
-      } else if (stat(dest)) {
+      }
+      const adopt = !prior && Boolean(stat(dest));
+      if (adopt && (!shared || capture(dest).digest !== item.digest)) {
         throw new Error(`${name} already exists outside CLI management. No files changed.`);
       }
-      changes.push({ ...item, previous: prior?.digest });
+      changes.push({ ...item, previous: prior?.digest, adopt });
       receipt.entries[name] = { version: source.version, digest: item.digest };
     }
-    if (!changes.length) {
+    if (!changes.length && !shared?.additions.length) {
       console.log('Already up to date.');
       return;
     }
-    for (const item of changes) console.log(`  ${item.previous ? 'Update' : 'Install'} ${item.name}`);
+    for (const item of changes) {
+      const action = item.adopt ? 'Adopt' : item.previous ? 'Update' : 'Install';
+      console.log(`  ${action} ${item.name}`);
+    }
+    if (shared?.additions.length) console.log(`  Include ${shared.additions.join(', ')} in ${shared.file}`);
     if (options['dry-run']) return console.log('Preview only. No files installed.');
-    commit(base, changes, receipt);
+    commit(base, changes, receipt, shared);
+    if (!changes.length) return console.log('Gemini registration repaired. Start a fresh session to reload.');
     const count = changes.length;
     console.log(`${count} ${count === 1 ? 'skill' : 'skills'} saved. Start a fresh agent session to reload.`);
   });

@@ -14,6 +14,7 @@ const help = `Conz FDE ${version}
   conz-fde guard add <owner/repo|./dir> Review one skill before installation
 
 Targets default to the current project and Codex.
+  --shared           Share managed skills between Codex and Gemini desktop (install, list, update)
   -g, --global       Install in your home directory instead
   -a, --agent NAME   codex, claude-code, cursor or gemini-cli
   --dry-run          Preview install, update or guard add
@@ -36,11 +37,12 @@ async function main(args) {
   const command = args.shift();
   const action = command === 'guard' ? args.shift() : undefined;
   const scope = { global: { type: 'boolean', short: 'g' }, agent: { type: 'string', short: 'a' } };
+  const managed = { ...scope, shared: { type: 'boolean' } };
   const preview = { 'dry-run': { type: 'boolean' } };
   const commands = new Map([
-    ['install', { ...scope, ...preview }],
-    ['list', scope],
-    ['update', { ...scope, ...preview, bundled: { type: 'boolean' } }],
+    ['install', { ...managed, ...preview }],
+    ['list', managed],
+    ['update', { ...managed, ...preview, bundled: { type: 'boolean' } }],
     ['guard scan', { json: { type: 'boolean' } }],
     ['guard add', { ...scope, ...preview, skill: { type: 'string' }, approve: { type: 'string' } }],
   ]);
@@ -57,7 +59,7 @@ async function main(args) {
   }
   if (command === 'list') {
     if (positionals.length) throw new Error('list takes no skill names.');
-    return list(base);
+    return list(base, values);
   }
   if (command === 'install' || command === 'update') return manage(command, base, positionals, values);
   throw new Error('Unknown action. Run conz-fde --help.');

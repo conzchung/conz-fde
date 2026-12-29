@@ -58,6 +58,24 @@ test('help, validation, preview, full install and inventory in the caller projec
   assert.equal(read(join(skills, 'conz-fde/SKILL.md')), read(join(root, 'skills/conz-fde/SKILL.md')));
 });
 
+test('standalone project records default to inline guidance and ship optional detail templates', t => {
+  const { skills, run } = fixture(t);
+  const name = 'conz-project-records';
+  run(0, ['install', name]);
+  const dir = join(skills, name);
+  const guide = read(join(dir, 'SKILL.md'));
+  const index = read(join(dir, 'assets/project-index.md'));
+  for (const heading of ['Purpose', 'Principles', 'Goals']) {
+    assert.ok(index.includes(`## ${heading}\n`), heading);
+  }
+  for (const file of ['principles.md', 'goals.md']) {
+    assert.ok(guide.includes(`(assets/${file})`), file);
+    assert.ok(!index.includes(`(${file})`), file);
+    assert.equal(read(join(dir, 'assets', file)), read(join(root, 'skills', name, 'assets', file)));
+  }
+  assert.ok(!existsSync(join(skills, 'conz-fde')));
+});
+
 test('training specialist installs standalone with its session record and without the dispatcher', t => {
   const { skills, run } = fixture(t);
   const name = 'conz-training';
@@ -222,4 +240,150 @@ test('interrupted transactions are visible and unmanaged skills are preserved', 
   assert.match(run(2, ['install']), /interrupted/);
   assert.ok(!existsSync(skills));
   assert.ok(existsSync(stage));
+});
+
+test('shared install previews, adopts identical skills and preserves the Gemini selection', t => {
+  const { home, skills, run } = fixture(t);
+  const dir = join(home, '.codex/skills');
+  const lock = join(home, '.codex/conz-fde-lock.json');
+  const config = join(home, '.gemini/config/skills.json');
+  const install = ['install', '--shared', 'conz-review', 'conz-debug'];
+  for (const command of ['install', 'update', 'list']) {
+    run(2, [command, '--shared', '-g']);
+    run(2, [command, '--shared', '-a', 'codex']);
+  }
+  run(2, ['guard', 'add', '--shared', './example']);
+  run(0, [...install, '--dry-run']);
+  run(0, ['list', '--shared']);
+  assert.deepEqual(readdirSync(home), []);
+  cpSync(join(root, 'skills/conz-review'), join(dir, 'conz-review'), { recursive: true });
+  skill(join(dir, 'personal'), 'personal');
+  mkdirSync(join(home, '.gemini/config'), { recursive: true });
+  const other = { path: '~/mine', include_only: ['example'] };
+  const entry = { path: '~/.codex/skills', include_only: ['conz-review'], note: 'keep' };
+  writeFileSync(config, JSON.stringify({ entries: [other, entry], extra: true }));
+  const before = read(config);
+  assert.match(run(0, [...install, '--dry-run']), /Adopt conz-review/);
+  assert.equal(read(config), before);
+  assert.ok(!existsSync(lock));
+  run(0, install);
+  entry.include_only.push('conz-debug');
+  assert.deepEqual(JSON.parse(read(config)), { entries: [other, entry], extra: true });
+  assert.deepEqual(Object.keys(JSON.parse(read(lock))).sort(), ['conz-debug', 'conz-review']);
+  assert.ok(!existsSync(skills) && !existsSync(join(home, '.gemini/skills')));
+  const report = run(0, ['list', '--shared']);
+  assert.match(report, /conz-review +installed .*Gemini: included/);
+  assert.doesNotMatch(report, /personal/);
+  assert.match(run(0, install), /up to date/i);
+  writeFileSync(config, before);
+  assert.match(run(0, ['list', '--shared']), /conz-debug +installed .*Gemini: missing/);
+  run(0, ['update', '--shared', '--bundled', '--dry-run']);
+  assert.equal(read(config), before);
+  run(0, ['update', '--shared', '--bundled']);
+  assert.deepEqual(JSON.parse(read(config)).entries[1], entry);
+  const file = join(dir, 'conz-debug/SKILL.md');
+  writeFileSync(file, read(file) + 'personal change');
+  assert.match(run(2, ['update', '--shared', '--bundled']), /local changes/i);
+});
+
+test('shared install refuses conflicting copies, unsafe paths and malformed configuration', t => {
+  const { home, run } = fixture(t);
+  const install = ['install', '--shared', 'conz-review'];
+  const codex = join(home, '.codex');
+  const config = join(home, '.gemini/config');
+  const file = join(config, 'skills.json');
+  const duplicate = join(config, 'plugins/migrated-settings/skills/conz-review');
+  skill(duplicate, 'conz-review');
+  assert.match(run(2, install), /duplicate/i);
+  rmSync(duplicate, { recursive: true });
+  skill(join(home, 'mine/conz-review'), 'conz-review');
+  writeFileSync(file, '{"entries":[{"path":"~/mine","include_only":["conz-review"]}]}');
+  assert.match(run(2, install), /duplicate/i);
+  for (const content of ['bad', '[]', '{"entries":[{"path":"~/.codex/./skills/"}]}']) {
+    writeFileSync(file, content);
+    run(2, install);
+    assert.equal(read(file), content);
+  }
+  rmSync(file);
+  symlinkSync(join(home, 'other'), file);
+  run(2, install);
+  assert.ok(!existsSync(codex));
+  rmSync(file);
+  skill(join(codex, 'skills/conz-review'), 'conz-review', 'private edits');
+  run(2, install);
+  assert.ok(!existsSync(file));
+  assert.match(read(join(codex, 'skills/conz-review/SKILL.md')), /private edits/);
+});
+
+test('shared update rolls back Gemini registration and skill files on receipt failure', t => {
+  const { cwd, home, run } = fixture(t);
+  const config = join(home, '.gemini/config/skills.json');
+  const skillPath = join(home, '.codex/skills/conz-debug/SKILL.md');
+  run(0, ['install', '--shared', 'conz-debug']);
+  assert.deepEqual(JSON.parse(read(config)), { entries: [{ path: '~/.codex/skills', include_only: ['conz-debug'] }] });
+  const previous = read(skillPath);
+  writeFileSync(config, '{"entries":[]}');
+  const next = join(cwd, 'release');
+  for (const entry of ['package.json', 'bin', 'cli', 'skills']) {
+    cpSync(join(root, entry), join(next, entry), { recursive: true });
+  }
+  writeFileSync(join(next, 'skills/conz-debug/SKILL.md'), previous + 'changed');
+  const args = [join(next, 'bin/conz-fde.mjs'), 'update', '--shared', '--bundled'];
+  for (const target of ['skills.json', 'conz-fde-lock.json', 'cleanup']) {
+    const inject = join(cwd, 'fail.mjs');
+    writeFileSync(inject, `
+      import fs from 'node:fs';
+      import { syncBuiltinESMExports } from 'node:module';
+      const rename = fs.renameSync;
+      fs.renameSync = (from, to) => {
+        if (to.endsWith('${target}')) throw new Error('simulated failure');
+        return rename(from, to);
+      };
+      const remove = fs.rmSync;
+      fs.rmSync = (file, ...options) => {
+        if ('${target}' === 'cleanup' && String(file).includes('.conz-fde-') && String(file).includes('.gemini')) {
+          fs.rmSync = remove;
+          syncBuiltinESMExports();
+          throw new Error('simulated failure');
+        }
+        return remove(file, ...options);
+      };
+      syncBuiltinESMExports();
+    `);
+    const result = spawnSync(process.execPath, ['--import', inject, ...args], {
+      cwd, env: { ...process.env, HOME: home, USERPROFILE: home }, encoding: 'utf8',
+    });
+    assert.equal(result.status, 2);
+    assert.match(result.stderr, /simulated failure/);
+    assert.equal(read(config), '{"entries":[]}');
+    assert.equal(read(skillPath), previous);
+  }
+  // A concurrent settings edit must survive even when the receipt fails.
+  const conflict = join(cwd, 'conflict.mjs');
+  writeFileSync(conflict, `
+    import fs from 'node:fs';
+    import { syncBuiltinESMExports } from 'node:module';
+    const rename = fs.renameSync;
+    fs.renameSync = (from, to) => {
+      if (to.endsWith('conz-fde-lock.json')) {
+        fs.writeFileSync(${JSON.stringify(config)}, '{"entries":[],"other":true}');
+        throw new Error('receipt failed');
+      }
+      return rename(from, to);
+    };
+    syncBuiltinESMExports();
+  `);
+  const result = spawnSync(process.execPath, ['--import', conflict, ...args], {
+    cwd, env: { ...process.env, HOME: home, USERPROFILE: home }, encoding: 'utf8',
+  });
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /Rollback incomplete/);
+  assert.equal(read(skillPath), previous);
+  assert.equal(read(config), '{"entries":[],"other":true}');
+  const stage = join(home, '.codex/.conz-fde-stage');
+  assert.equal(read(join(stage, 'gemini-original.json')), '{"entries":[]}');
+  rmSync(stage, { recursive: true });
+  run(0, args.slice(1), '', next);
+  assert.equal(read(skillPath), previous + 'changed');
+  assert.ok(!existsSync(join(home, '.codex/skills/conz-fde')));
 });
